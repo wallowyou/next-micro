@@ -1,8 +1,17 @@
 
 
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").trim();
+const normalizedBasePath = basePath === "/" ? "" : basePath;
+const assetPrefixBase = (process.env.NEXT_PUBLIC_ASSET_PREFIX || "http://localhost:9000").trim();
+const assetPrefix =
+  normalizedBasePath && !assetPrefixBase.endsWith(normalizedBasePath)
+    ? `${assetPrefixBase}${normalizedBasePath}`
+    : assetPrefixBase;
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  assetPrefix: 'http://localhost:9000',
+  basePath: normalizedBasePath,
+  assetPrefix,
   serverExternalPackages: ['esbuild-wasm'],
   productionBrowserSourceMaps: false, // enable browser source map generation during the production build
   // Configure pageExtensions to include md and mdx
