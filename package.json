@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
+    "dev": "next dev --port 9000",
+    "build": "next build --webpack",
+    "start": "node --env-file=.env ./scripts/copy-and-start.mjs",
     "lint": "eslint"
   },
   "dependencies": {
